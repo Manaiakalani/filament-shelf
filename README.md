@@ -1,15 +1,16 @@
-# Filament Shelf
-
-<img src="docs/assets/hero.png" alt="Filament Shelf screenshot" width="800" />
+<div align="center">
+  <img src="docs/assets/logo.svg" alt="Filament Shelf logo" width="96" />
+  <h1>Filament Shelf</h1>
+  <p>
+    <a href="LICENSE"><img src="https://img.shields.io/github/license/Manaiakalani/filament-shelf" alt="MIT License" /></a>
+    <a href="https://github.com/Manaiakalani/filament-shelf/actions/workflows/security.yml"><img src="https://github.com/Manaiakalani/filament-shelf/actions/workflows/security.yml/badge.svg" alt="Security workflow" /></a>
+  </p>
+  <img src="docs/assets/hero.png" alt="Filament Shelf screenshot" width="800" />
+</div>
 
 I wanted a shelf I could open on my phone: which colors I have, how many, and what's left on the open roll. I didn't find anything else without ads, with privacy and security in mind, or that was exactly what I wanted. So I built this.
 
 It runs on a computer you control. The shelf is one folder. Nothing phones home.
-
-<p>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Manaiakalani/filament-shelf" alt="MIT License" /></a>
-  <a href="https://github.com/Manaiakalani/filament-shelf/actions/workflows/security.yml"><img src="https://github.com/Manaiakalani/filament-shelf/actions/workflows/security.yml/badge.svg" alt="Security workflow" /></a>
-</p>
 
 The pictures are a made-up shelf, so you can see the layout. A fresh install starts with example spools. Clear examples gets rid of them.
 
