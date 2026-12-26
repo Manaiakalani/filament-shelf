@@ -8,6 +8,21 @@
   <img src="docs/assets/hero.png" alt="Filament Shelf screenshot" width="800" />
 </div>
 
+**Filament Shelf** is a self-hosted, ad-free 3D-printer filament spool tracker: which colors you own, how many rolls are left, what's on the open spool, and what to reorder. It runs in Docker on a computer you control, installs to your phone's home screen as a PWA, and gives each person their own shelf.
+
+## Features
+
+- **Spool shelf** with search, filters by brand, material, and place, and sorting by color, brand, count, or name
+- **Open-spool tracking** in grams left, plus low-stock restock lists grouped by brand with reorder notes and links
+- **Insights** charts for weight on hand, cost, and breakdowns by color, material, and brand, with printable color sheets
+- **Catalog lookup** from the bundled [Open Filament Database](https://github.com/OpenFilamentCollective/open-filament-database) (MIT): color names, hex values, brands, and materials
+- **Print spool labels**, export JSON or CSV backups, and import existing shelves
+- **Multi-user accounts** with admin-managed one-time invite links, scrypt password hashes, and per-account shelves
+- **Installable PWA** with light/dark mode, per-account fonts, and no external requests or analytics
+- **Optional Cloudflare Tunnel** setup for access away from home, with a hardened, read-only container image
+
+**Tech stack:** Node.js 22 (the server uses Node's built-in modules only, with zero runtime npm dependencies) · React 18 + Recharts frontend bundled with esbuild · JSON files on disk in `data/` · Docker / Compose · Node's built-in test runner and a Trivy scan in CI.
+
 I wanted a shelf I could open on my phone: which colors I have, how many, and what's left on the open roll. I didn't find anything else without ads, with privacy and security in mind, or that was exactly what I wanted. So I built this.
 
 It runs on a computer you control. The shelf is one folder. Nothing phones home.
@@ -227,3 +242,11 @@ Shortcuts on a keyboard: `/` search, `N` new spool, `1` and `2` switch tabs, `Es
 - **Saves** need the session's CSRF token and must come from your own page. The token is masked differently on every page load. A save is checked with the same rules the app uses, limited to 2 MB, 5,000 spools and 500 brands, and written so a crash cannot leave half a file. An edit that has not reached the server yet stays in that browser tab until it does.
 - **Container:** runs as a normal user with a read-only filesystem, no extra Linux privileges, and memory and process limits. The start script is root only long enough to make `data/` writable, then it drops to the `node` user. The server uses Node's built-in modules only. The image removes npm.
 - **Your IP address:** with `TRUST_PROXY=cloudflare`, limits use Cloudflare's `CF-Connecting-IP` header. Leave `TRUST_PROXY` empty on plain Wi-Fi. Do not publish port 3026 on your router. Use the tunnel for access away from home.
+
+## Contributing
+
+Issues and pull requests are welcome. Read [AGENTS.md](AGENTS.md) for the architecture and security constraints, then run the checks above (`npm ci --prefix app`, `npm run build --prefix app`, `node --test`) before opening a PR. Please report security problems privately through [SECURITY.md](SECURITY.md), not in a public issue.
+
+## License
+
+[MIT](LICENSE) © Maximilian Stein. The bundled filament catalog comes from the [Open Filament Database](https://github.com/OpenFilamentCollective/open-filament-database), also MIT; its license text is shown in the app under **Find it in the catalog → Where this comes from**.

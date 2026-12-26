@@ -2,6 +2,18 @@
   "name": "filament-shelf-app",
   "private": true,
   "version": "1.0.0",
+  "description": "Filament Shelf frontend: a self-hosted, ad-free 3D-printer filament spool tracker built with React and Recharts.",
+  "keywords": [
+    "3d-printing",
+    "filament",
+    "filament-tracker",
+    "inventory",
+    "pwa",
+    "react",
+    "recharts",
+    "self-hosted"
+  ],
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "node build-server.mjs"
