@@ -25,7 +25,7 @@
     "@fontsource-variable/fredoka": "5.3.1",
     "@fontsource-variable/instrument-sans": "5.3.1",
     "@fontsource-variable/nunito": "5.3.1",
-    "@fontsource-variable/outfit": "5.3.1",
+    "@fontsource-variable/outfit": "6.0.0",
     "@fontsource-variable/quicksand": "5.3.1",
     "esbuild": "0.28.2",
     "react": "18.3.1",
